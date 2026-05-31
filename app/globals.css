@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   TAILWIND V4 THEME
+   Every value below registers a real Tailwind utility class —
+   no traditional CSS classes are defined in this file. The fluid
+   responsive system, the keyframes, and the animation utilities
+   are all generated as Tailwind classes consumable in JSX.
+   ═══════════════════════════════════════════════════════════════ */
+@theme {
+  /* ─────────────────────────────────────────────────────────────
+     FLUID TYPOGRAPHY — generates `text-fluid-h1`, `text-fluid-body`
+     etc. Each --text-NAME also accepts a --line-height twin so
+     a single Tailwind class applies font-size and line-height
+     together (Tailwind v4 typography token shorthand).
+     ───────────────────────────────────────────────────────────── */
+  --text-fluid-h1: clamp(1.625rem, 1.25rem + 1.95vw, 3.25rem);
+  --text-fluid-h1--line-height: 1.1;
+
+  --text-fluid-h2: clamp(1.25rem, 1.0rem + 1.3vw, 2.25rem);
+  --text-fluid-h2--line-height: 1.2;
+
+  --text-fluid-h3: clamp(1.0625rem, 0.95rem + 0.6vw, 1.5rem);
+  --text-fluid-h3--line-height: 1.3;
+
+  --text-fluid-h4: clamp(0.9375rem, 0.88rem + 0.35vw, 1.25rem);
+  --text-fluid-h4--line-height: 1.35;
+
+  --text-fluid-h5: clamp(0.875rem, 0.84rem + 0.22vw, 1.0625rem);
+  --text-fluid-h5--line-height: 1.4;
+
+  --text-fluid-body: clamp(0.8125rem, 0.78rem + 0.22vw, 1.0625rem);
+  --text-fluid-body--line-height: 1.6;
+
+  --text-fluid-small: clamp(0.6875rem, 0.67rem + 0.12vw, 0.875rem);
+  --text-fluid-small--line-height: 1.5;
+
+  --text-fluid-stat: clamp(1.75rem, 1.3rem + 2.4vw, 3.75rem);
+  --text-fluid-stat--line-height: 1;
+
+  /* ─────────────────────────────────────────────────────────────
+     FLUID SPACING — generates `px-fluid-x`, `py-fluid-y`,
+     `pt-fluid-hero-pt`, etc. Tailwind composes these spacing
+     tokens into the standard p / m / gap / inset utilities.
+     ───────────────────────────────────────────────────────────── */
+  /* Responsive horizontal padding:
+     mobile(320px)=0.75rem · tablet(768px)≈2.3rem · laptop(1024px)≈3.2rem ·
+     desktop(1280px)≈4rem · xl(1536px) capped at 5.5rem */
+  --spacing-fluid-y:        clamp(2rem, 1.5rem + 3vw, 6rem);
+  --spacing-fluid-x:        clamp(0.875rem, 0.4rem + 2.8vw, 5.5rem);
+  --spacing-fluid-gap-lg:   clamp(1.25rem, 0.9rem + 1.8vw, 3.5rem);
+  --spacing-fluid-gap-md:   clamp(0.875rem, 0.7rem + 1vw, 2rem);
+  --spacing-fluid-gap-sm:   clamp(0.5rem, 0.4rem + 0.5vw, 1rem);
+  --spacing-fluid-card:     clamp(1rem, 0.75rem + 1.3vw, 2.5rem);
+  --spacing-fluid-hero-pt:  clamp(2rem, 1.25rem + 3.5vw, 6.5rem);
+  --spacing-fluid-hero-pb:  clamp(3rem, 2rem + 4.5vw, 8rem);
+  /* Section-level inter-block gap (used between stacked content blocks) */
+  --spacing-fluid-section:  clamp(3rem, 2rem + 4vw, 8rem);
+
+  /* ─────────────────────────────────────────────────────────────
+     ANIMATION UTILITIES — each --animate-NAME generates an
+     `animate-NAME` Tailwind class. Keyframes themselves must
+     be declared as native CSS @keyframes (browsers offer no
+     other syntax) but they live inside this @theme block to
+     keep all theme-related rules together.
+     ───────────────────────────────────────────────────────────── */
+  --animate-fade-up:        fade-up 0.7s ease-out both;
+  --animate-blob:           blob 26s ease-in-out infinite;
+  --animate-mesh:           mesh 30s ease-in-out infinite;
+  --animate-gradient-shift: gradient-shift 18s ease infinite;
+  --animate-float-y:        float-y 7s ease-in-out infinite;
+  --animate-float-y-slow:   float-y-slow 8s ease-in-out infinite 0.5s;
+  --animate-hero-float:     hero-float 7s ease-in-out infinite;
+  --animate-nav-strip:      nav-strip 3s linear infinite;
+  --animate-nav-strip-fast:   nav-strip 2.5s linear infinite;
+  --animate-nav-strip-medium: nav-strip 3.5s linear infinite;
+  --animate-nav-shimmer:    nav-shimmer 0.9s ease-out;
+  --animate-nav-drop:       nav-drop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  /* ─────────────────────────────────────────────────────────────
+     HERO ANIMATION TOKENS — cf-* prefix keeps these scoped so
+     they never collide with the existing globals above.
+     Three systems:
+       1. LANDING  — one-shot entrances (hero-rise, notif-enter,
+                     uptime-enter, scroll-appear, bg-reveal)
+       2. AMBIENT  — infinite loops, deliberately unsynchronised
+                     (orb-1/2/3, float-a/b)
+       3. CARET    — scroll indicator bounce
+     ───────────────────────────────────────────────────────────── */
+  /* — 1. Landing entrances — */
+  --animate-cf-hero-rise:     cf-hero-rise    0.9s  0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-cf-notif-enter:   cf-notif-enter  0.72s 0.68s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-cf-uptime-enter:  cf-uptime-enter 0.72s 0.90s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-cf-scroll-appear: cf-scroll-appear 0.7s 1.8s  ease-out both;
+  --animate-cf-bg-reveal:     cf-bg-reveal    1.2s  0.05s ease-out both;
+  /* — 2. Ambient loops — */
+  --animate-cf-orb-1:         cf-orb-1  26s ease-in-out infinite;
+  --animate-cf-orb-2:         cf-orb-2  19s ease-in-out infinite 3s;
+  --animate-cf-orb-3:         cf-orb-3  33s ease-in-out infinite 7s;
+  --animate-cf-float-a:       cf-float-a 5.5s ease-in-out infinite 1.4s;
+  --animate-cf-float-b:       cf-float-b 7.8s ease-in-out infinite 1.62s;
+  /* — 3. Scroll caret — */
+  --animate-cf-caret:         cf-caret   1.7s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+  }
+  @keyframes float-y-slow {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+  @keyframes hero-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+  }
+  @keyframes blob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(40px, -30px) scale(1.1); }
+    66%      { transform: translate(-30px, 20px) scale(0.95); }
+  }
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+  @keyframes mesh {
+    0%, 100% { transform: translate(0, 0)         scale(1)    rotate(0deg); }
+    25%      { transform: translate(30px, -20px)  scale(1.05) rotate(2deg); }
+    50%      { transform: translate(-10px, 40px)  scale(0.95) rotate(-1deg); }
+    75%      { transform: translate(-30px, -10px) scale(1.02) rotate(1deg); }
+  }
+  @keyframes nav-strip {
+    0%   { background-position:   0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  @keyframes nav-shimmer {
+    0%   { transform: translateX(-120%); }
+    100% { transform: translateX(120%); }
+  }
+  @keyframes nav-drop {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Hero cf-* keyframes ──────────────────────────────────────
+     1. LANDING entrances                                         */
+  @keyframes cf-hero-rise {
+    0%   { opacity: 0; transform: translateY(30px); filter: blur(7px);  }
+    100% { opacity: 1; transform: translateY(0);    filter: blur(0px);  }
+  }
+  /* Notification tile: spring in from the right */
+  @keyframes cf-notif-enter {
+    0%   { opacity: 0; transform: translateX(20px)  scale(0.86); }
+    50%  {             transform: translateX(0px)   scale(1.03); }
+    100% { opacity: 1; transform: translateX(-20px) scale(1);    }
+  }
+  /* Uptime tile: spring up from below */
+  @keyframes cf-uptime-enter {
+    0%   { opacity: 0; transform: translateY(30px) scale(0.88) rotate(-1deg);  }
+    60%  {             transform: translateY(-6px)  scale(1.04) rotate(0.5deg); }
+    80%  {             transform: translateY(3px)   scale(0.99) rotate(0deg);   }
+    100% { opacity: 1; transform: translateY(0)    scale(1)    rotate(0deg);   }
+  }
+  /* Scroll indicator: fades up last */
+  @keyframes cf-scroll-appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0);    }
+  }
+  /* Background canvas: fade in on load */
+  @keyframes cf-bg-reveal {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* 2. AMBIENT loops (different durations — never in sync)      */
+  /* Orb 1 — violet — 26 s, complex 3-stop path */
+  @keyframes cf-orb-1 {
+    0%   { transform: translate(0px,   0px)  scale(1);    }
+    30%  { transform: translate(48px, -28px) scale(1.08); }
+    65%  { transform: translate(-18px, 20px) scale(0.94); }
+    100% { transform: translate(0px,   0px)  scale(1);    }
+  }
+  /* Orb 2 — sky — 19 s, counter-direction */
+  @keyframes cf-orb-2 {
+    0%   { transform: translate(0px,   0px)  scale(1);    }
+    40%  { transform: translate(-42px, 30px) scale(1.06); }
+    70%  { transform: translate(25px, -15px) scale(0.96); }
+    100% { transform: translate(0px,   0px)  scale(1);    }
+  }
+  /* Orb 3 — rose — 33 s, slow diagonal */
+  @keyframes cf-orb-3 {
+    0%   { transform: translate(0px, 0px)   scale(1);   }
+    50%  { transform: translate(22px, 40px) scale(1.1); }
+    100% { transform: translate(0px, 0px)   scale(1);   }
+  }
+  /* Float A — notification tile — gentle tilt */
+  @keyframes cf-float-a {
+    0%   { transform: translateY(0)     rotate(0deg);   }
+    45%  { transform: translateY(-11px) rotate(0.7deg); }
+    100% { transform: translateY(0)     rotate(0deg);   }
+  }
+  /* Float B — uptime tile — different rhythm + axis */
+  @keyframes cf-float-b {
+    0%   { transform: translateY(0)    rotate(0deg);    }
+    30%  { transform: translateY(-5px) rotate(-0.5deg); }
+    60%  { transform: translateY(-9px) rotate(0.3deg);  }
+    100% { transform: translateY(0)    rotate(0deg);    }
+  }
+
+  /* 3. Scroll indicator caret bounce                            */
+  @keyframes cf-caret {
+    0%, 100% { transform: translateY(0);   opacity: 0.45; }
+    50%      { transform: translateY(6px); opacity: 1;    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CUSTOM TAILWIND UTILITIES (registered via @utility)
+   `scrollbar-hide` is now a true Tailwind utility, not a CSS
+   class. Use it with all Tailwind variants (e.g. `md:scrollbar-hide`).
+   ═══════════════════════════════════════════════════════════════ */
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE LAYOUT UTILITIES
+   `cf-container`  — a max-width wrapper that adds fluid x-padding
+                     so content never stretches beyond readable line
+                     lengths on ultrawide monitors (2560px+).
+   `cf-section`    — vertical padding shorthand for page sections.
+   These are real Tailwind utilities and can be combined with
+   all Tailwind variants (e.g. `md:cf-container`).
+   ═══════════════════════════════════════════════════════════════ */
+@utility cf-container {
+  width: 100%;
+  max-width: 90rem;   /* 1440px — caps content on 4K+ screens */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-fluid-x);
+  padding-right: var(--spacing-fluid-x);
+}
+
+@utility cf-section {
+  padding-top: var(--spacing-fluid-y);
+  padding-bottom: var(--spacing-fluid-y);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE GRID UTILITIES
+   Semantic column-count classes that collapse gracefully across
+   breakpoints without repeating grid-cols-1 sm:grid-cols-2 lg:...
+   every time. They are defined as CSS vars so JSX can reference
+   them via `style={{ '--cols': N }}` without Tailwind purging.
+   ═══════════════════════════════════════════════════════════════ */
+@utility grid-auto-sm {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+@utility grid-auto-md {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
+@utility grid-auto-lg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ACCESSIBILITY — global prefers-reduced-motion override.
+   This is intentionally a global rule (not a Tailwind variant)
+   because it must apply to every animated element on the page,
+   including third-party components and dynamic inline styles
+   that Tailwind can't wrap.
+   ═══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

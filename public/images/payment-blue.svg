@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 26.4.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="design" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 155 155" style="enable-background:new 0 0 155 155;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#E5F3FD;}
+	.st1{fill:#54A4F3;}
+	.st2{clip-path:url(#SVGID_00000033345014254450167710000014668004443039184535_);}
+	.st3{fill:#91CAF9;}
+</style>
+<g>
+	<path class="st0" d="M37.5,27.5h80c5.5,0,10,4.5,10,10v80c0,5.5-4.5,10-10,10h-80c-5.5,0-10-4.5-10-10v-80
+		C27.5,32,32,27.5,37.5,27.5z"/>
+	<path class="st1" d="M60.7,99.6V55.4h9.8v-0.7c0-2.6-2.1-4.7-4.7-4.7c0,0,0,0,0,0H58c-2.6,0-4.7,2.1-4.7,4.7v45.6
+		c0,2.6,2.1,4.7,4.7,4.7h7.7c2.6,0,4.7-2.1,4.7-4.7c0,0,0,0,0,0v-0.7H60.7z"/>
+	<g>
+		<defs>
+			<rect id="SVGID_1_" x="65.6" y="60.3" width="36.1" height="34.4"/>
+		</defs>
+		<clipPath id="SVGID_00000005266219511088362770000007945858547794802580_">
+			<use xlink:href="#SVGID_1_"  style="overflow:visible;"/>
+		</clipPath>
+		<g style="clip-path:url(#SVGID_00000005266219511088362770000007945858547794802580_);">
+			<path class="st3" d="M101.7,68.9v-3.6c0-2.8-2.2-5-5-5H61.9c-2.7,0-5,2.3-5,5v3.7L101.7,68.9z"/>
+			<path class="st3" d="M56.9,73.8v15.9c0,2.7,2.2,5,5,5h34.9c2.8,0,5-2.2,5-5V73.8H56.9z M92.8,88.6h-4.2c-1.2,0-2.3-1-2.3-2.3
+				c0-1.2,1-2.3,2.3-2.3h4.2c1.2,0,2.3,1,2.3,2.3S94,88.6,92.8,88.6C92.8,88.6,92.8,88.6,92.8,88.6z"/>
+		</g>
+	</g>
+</g>
+</svg>
